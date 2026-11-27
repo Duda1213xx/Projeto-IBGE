@@ -2,6 +2,11 @@
 
 Aplicativo Android desenvolvido em C# com .NET MAUI para consultar localidades brasileiras e exibir rankings de nomes e sobrenomes do Censo Demográfico 2022 do IBGE.
 
+## Autores
+
+- Maria Eduarda Teixeira
+- Paulo Gabriel Xavier
+
 ## Funcionalidades
 
 - Carrega estados pela API de Localidades do IBGE.
