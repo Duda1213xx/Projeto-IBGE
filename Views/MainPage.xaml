@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IBGEDataInsights.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="IBGE Data Insights"
+    BackgroundColor="#F4F7FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,18" Spacing="16">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="IBGE DATA INSIGHTS" FontSize="13" FontAttributes="Bold"
+                       TextColor="#174EA6" CharacterSpacing="1.5" />
+                <Label Text="Nomes do Brasil" FontSize="29" FontAttributes="Bold"
+                       TextColor="#172B4D" />
+                <Label Text="Descubra os nomes e sobrenomes mais frequentes em cada região."
+                       FontSize="14" TextColor="#667085" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="White" Stroke="#E2E8F0" StrokeThickness="1"
+                    Padding="16" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Tipo de localidade" FontAttributes="Bold" TextColor="#172B4D" />
+                    <Picker x:Name="TipoPicker" Title="Estado ou município"
+                            SelectedIndexChanged="OnTipoChanged" TextColor="#172B4D">
+                        <Picker.Items>
+                            <x:String>Estado</x:String>
+                            <x:String>Município</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Estado" FontAttributes="Bold" TextColor="#172B4D" />
+                    <Picker x:Name="EstadoPicker" Title="Carregando estados..."
+                            ItemDisplayBinding="{Binding NomeExibicao}"
+                            SelectedIndexChanged="OnEstadoChanged" TextColor="#172B4D" />
+                    <Label x:Name="MunicipioLabel" Text="Município"
+                           FontAttributes="Bold" TextColor="#172B4D" IsVisible="False" />
+                    <Picker x:Name="MunicipioPicker" Title="Selecione um município"
+                            ItemDisplayBinding="{Binding NomeExibicao}"
+                            SelectedIndexChanged="OnMunicipioChanged"
+                            TextColor="#172B4D" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout x:Name="LoadingPanel" IsVisible="False"
+                                   HorizontalOptions="Center" Spacing="10">
+                <ActivityIndicator IsRunning="True" Color="#174EA6" />
+                <Label Text="Consultando dados do IBGE..." VerticalOptions="Center"
+                       TextColor="#667085" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="StatusLabel"
+                   Text="Selecione uma localidade para consultar os dados."
+                   TextColor="#667085" FontSize="13" />
+
+            <VerticalStackLayout x:Name="ResultadosPanel" IsVisible="False" Spacing="12">
+                <Label x:Name="LocalidadeTitulo" FontSize="20"
+                       FontAttributes="Bold" TextColor="#172B4D" />
+
+                <Border BackgroundColor="White" Stroke="#E2E8F0" Padding="15"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="9">
+                        <Label Text="NOMES MASCULINOS" FontAttributes="Bold"
+                               TextColor="#174EA6" FontSize="13" />
+                        <CollectionView x:Name="MasculinosList" HeightRequest="220">
+                            <CollectionView.EmptyView>
+                                <Label Text="Nenhum dado encontrado." TextColor="#667085" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="4" ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nome}" TextColor="#172B4D" />
+                                        <Label Grid.Column="1" Text="{Binding FrequenciaFormatada}"
+                                               TextColor="#667085" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="White" Stroke="#E2E8F0" Padding="15"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="9">
+                        <Label Text="NOMES FEMININOS" FontAttributes="Bold"
+                               TextColor="#B54778" FontSize="13" />
+                        <CollectionView x:Name="FemininosList" HeightRequest="220">
+                            <CollectionView.EmptyView>
+                                <Label Text="Nenhum dado encontrado." TextColor="#667085" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="4" ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nome}" TextColor="#172B4D" />
+                                        <Label Grid.Column="1" Text="{Binding FrequenciaFormatada}"
+                                               TextColor="#667085" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="White" Stroke="#E2E8F0" Padding="15"
+                        StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="9">
+                        <Label Text="SOBRENOMES" FontAttributes="Bold"
+                               TextColor="#087E6B" FontSize="13" />
+                        <CollectionView x:Name="SobrenomesList" HeightRequest="220">
+                            <CollectionView.EmptyView>
+                                <Label Text="Nenhum dado encontrado." TextColor="#667085" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="4" ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nome}" TextColor="#172B4D" />
+                                        <Label Grid.Column="1" Text="{Binding FrequenciaFormatada}"
+                                               TextColor="#667085" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="Fonte: IBGE — Censo Demográfico 2022. Dados sujeitos à disponibilidade da API."
+                   FontSize="11" TextColor="#98A2B3" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
