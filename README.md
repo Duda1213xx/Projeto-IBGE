@@ -7,6 +7,8 @@ Aplicativo Android desenvolvido em C# com .NET MAUI para consultar localidades b
 - Maria Eduarda Teixeira
 - Paulo Gabriel Xavier
 
+> Observação: os commits iniciais foram enviados pela conta `janio901`, criada para contornar um problema de configuração do Git em um dos computadores da dupla.
+
 ## Funcionalidades
 
 - Carrega estados pela API de Localidades do IBGE.
